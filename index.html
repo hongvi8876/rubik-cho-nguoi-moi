@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Rubik cho người mới — Bản tiếng Việt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef4ff; --card:#ffffff; --card2:#f6f9ff; --ink:#16233f; --muted:#52617d;
+    --line:#d5e0f2; --navy:#1d2c52; --accent:#2456d6; --accent-ink:#ffffff;
+    --good:#12805c; --good-bg:#e2f5ec; --warn-bg:#fff3d6; --warn-ink:#7a5200;
+    --chip:#eef2fb; --shadow:0 10px 30px rgba(29,44,82,.10);
+    --red:#e23b3b; --orange:#f07d1a; --yellow:#f5c518; --green:#1faa59; --blue:#2470e0; --white:#ffffff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1626; --card:#182440; --card2:#1e2c4e; --ink:#eef3ff; --muted:#a9b8d6;
+      --line:#2c3d63; --navy:#0b1220; --accent:#5b8cff; --accent-ink:#0b1220;
+      --good:#4ade9e; --good-bg:#123527; --warn-bg:#3d2f0d; --warn-ink:#ffd97a;
+      --chip:#22335a; --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important;animation:none!important} }
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16.5px;line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-tap-highlight-color:transparent;
+  }
+  button{font:inherit;cursor:pointer;min-height:48px}
+  button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 16px 64px}
+  section{scroll-margin-top:152px}
+  @media(min-width:720px){ section{scroll-margin-top:78px} }
+
+  /* ---------- Hero ---------- */
+  .hero{padding:28px 0 8px}
+  .hero h1{
+    font-family:"Baloo 2","Be Vietnam Pro",sans-serif;font-weight:800;
+    font-size:clamp(32px,6.4vw,52px);line-height:1.12;margin:0 0 10px;letter-spacing:.01em;
+  }
+  .hero h1 .hl{color:var(--accent)}
+  .hero p.lede{margin:0;max-width:62ch;color:var(--muted);font-size:17.5px}
+  .audience{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .audience span{
+    background:var(--card);border:1.5px solid var(--line);border-radius:999px;
+    padding:7px 14px;font-size:14px;font-weight:600;
+  }
+  .audience b{color:var(--accent)}
+  .stripe{display:flex;gap:5px;margin:22px 0 0}
+  .stripe i{flex:1;height:9px;border-radius:99px}
+  .stripe i:nth-child(1){background:var(--red)} .stripe i:nth-child(2){background:var(--orange)}
+  .stripe i:nth-child(3){background:var(--yellow)} .stripe i:nth-child(4){background:var(--green)}
+  .stripe i:nth-child(5){background:var(--blue)} .stripe i:nth-child(6){background:#c9d6ee}
+
+  /* ---------- Sticky nav ---------- */
+  nav.chips{
+    position:sticky;top:0;z-index:40;background:var(--bg);
+    padding:10px 0;margin-top:14px;border-bottom:1.5px solid var(--line);
+  }
+  nav.chips .inner{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:2px}
+  nav.chips a{
+    flex:0 0 auto;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;
+    background:var(--card);border:1.5px solid var(--line);border-radius:999px;
+    padding:10px 16px;min-height:44px;display:inline-flex;align-items:center;
+  }
+  nav.chips a:active{background:var(--chip)}
+
+  h2{
+    font-family:"Baloo 2","Be Vietnam Pro",sans-serif;font-weight:800;
+    font-size:clamp(24px,4.6vw,32px);line-height:1.2;margin:38px 0 8px;
+  }
+  h3{font-size:18.5px;margin:0 0 6px}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted)}
+  .card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+
+  /* ---------- Cube lab ---------- */
+  .lab{display:grid;grid-template-columns:1fr;gap:18px;margin-top:16px}
+  @media(min-width:880px){ .lab{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start} }
+  .cube-stage{background:var(--navy);border-radius:20px;padding:18px 14px 14px;color:#eef3ff}
+  .now-playing{min-height:40px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin-bottom:10px}
+  .now-playing .np-label{font-size:14px;color:#a9b8d6;font-weight:600;margin-right:2px}
+  .np-chip{
+    font-family:"JetBrains Mono",monospace;font-weight:700;font-size:16px;
+    background:#22335a;color:#cfe0ff;border-radius:9px;padding:4px 10px;transition:background .15s,color .15s,transform .15s;
+  }
+  .np-chip.on{background:var(--yellow);color:#16233f;transform:scale(1.18)}
+  .np-chip.done{opacity:.45}
+  .net{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
+    width:min(100%,460px);margin:0 auto;
+  }
+  .face{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;position:relative}
+  .face .sticker{aspect-ratio:1;border-radius:22%;border:2px solid rgba(10,16,32,.55);transition:background .18s}
+  .face-label{
+    grid-column:1/-1;text-align:center;font-size:12.5px;font-weight:700;letter-spacing:.04em;
+    color:#a9b8d6;text-transform:uppercase;margin-top:1px;
+  }
+  .face.blank{visibility:hidden}
+  .cube-status{text-align:center;margin-top:12px;font-weight:700;min-height:28px;font-size:16.5px}
+  .cube-status.win{color:#4ade9e}
+  .cube-meta{display:flex;justify-content:center;gap:18px;color:#a9b8d6;font-size:14.5px;font-weight:600}
+  .cube-meta b{color:#fff;font-family:"JetBrains Mono",monospace}
+
+  .lab-controls{display:flex;flex-direction:column;gap:14px}
+  .btn-row{display:flex;flex-wrap:wrap;gap:9px}
+  .btn{
+    border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:14px;padding:10px 18px;font-weight:700;font-size:16px;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .scramble-text{
+    font-family:"JetBrains Mono",monospace;font-size:15px;background:var(--chip);
+    border-radius:12px;padding:10px 14px;word-break:break-word;display:none;
+  }
+  .scramble-text.show{display:block}
+  .scramble-text b{font-family:"Be Vietnam Pro",sans-serif}
+
+  .move-pad{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  @media(min-width:560px){ .move-pad{grid-template-columns:repeat(3,1fr)} }
+  .move-group{background:var(--card2);border:1.5px solid var(--line);border-radius:16px;padding:10px}
+  .move-group .mg-head{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;margin-bottom:8px}
+  .dot{width:16px;height:16px;border-radius:5px;border:1.5px solid rgba(10,16,32,.4);flex:0 0 auto}
+  .mg-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .mg-btns button{
+    font-family:"JetBrains Mono",monospace;font-weight:700;font-size:17px;min-height:52px;
+    border-radius:11px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:6px 2px;
+  }
+  .mg-btns button:active{background:var(--accent);color:var(--accent-ink)}
+
+  /* ---------- Notation ---------- */
+  .notation-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+  @media(min-width:640px){ .notation-grid{grid-template-columns:1fr 1fr} }
+  @media(min-width:920px){ .notation-grid{grid-template-columns:repeat(3,1fr)} }
+  .notation-item{display:flex;gap:13px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px}
+  .notation-item .letter{
+    font-family:"JetBrains Mono",monospace;font-weight:700;font-size:24px;flex:0 0 auto;
+    width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+    background:var(--navy);color:#fff;
+  }
+  .notation-item p{margin:0;font-size:15.5px}
+  .parts{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+  @media(min-width:760px){ .parts{grid-template-columns:repeat(3,1fr)} }
+  .part{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px}
+  .part .big{font-family:"Baloo 2",sans-serif;font-size:21px;font-weight:800}
+  .part p{margin:4px 0 0;color:var(--muted);font-size:15.5px}
+  .rule-box{background:var(--warn-bg);color:var(--warn-ink);border-radius:16px;padding:16px 18px;margin-top:14px;font-weight:600}
+  .rule-box p{margin:0}
+  .mono{font-family:"JetBrains Mono",monospace;font-weight:700}
+
+  /* ---------- Steps ---------- */
+  .progress-wrap{margin:16px 0 4px}
+  .progress-track{height:16px;border-radius:99px;background:var(--chip);border:1.5px solid var(--line);overflow:hidden}
+  .progress-fill{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .35s}
+  .progress-text{font-weight:700;margin-top:7px}
+  .progress-text .muted{font-weight:500;font-size:14.5px}
+  .step{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:20px;margin-top:16px;box-shadow:var(--shadow)}
+  .step-head{display:flex;gap:14px;align-items:flex-start}
+  .step-num{
+    flex:0 0 auto;width:52px;height:52px;border-radius:16px;color:#fff;
+    font-family:"Baloo 2",sans-serif;font-weight:800;font-size:26px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .step-head h3{font-family:"Baloo 2",sans-serif;font-size:23px;line-height:1.25;margin:2px 0 2px}
+  .step-goal{color:var(--muted);margin:0;font-size:15.5px}
+  .step ol,.step ul{margin:12px 0;padding-left:22px}
+  .step li{margin:6px 0}
+  .alg-box{background:var(--card2);border:1.5px dashed var(--line);border-radius:16px;padding:14px 16px;margin:14px 0}
+  .alg-box .alg-name{font-weight:800;margin-bottom:8px}
+  .alg-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .alg-chips span{
+    font-family:"JetBrains Mono",monospace;font-weight:700;font-size:18px;
+    background:var(--navy);color:#fff;border-radius:10px;padding:6px 12px;min-width:44px;text-align:center;
+  }
+  .alg-box .alg-note{margin:9px 0 0;color:var(--muted);font-size:15px}
+  .tip{background:var(--good-bg);border-radius:14px;padding:12px 16px;margin:12px 0;font-size:15.5px}
+  .tip b{color:var(--good)}
+  .step-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+  .done-btn[aria-pressed="true"]{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+  .case-row{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0}
+  .case{text-align:center}
+  .case .mini{
+    display:grid;grid-template-columns:repeat(3,26px);gap:3px;background:var(--navy);
+    padding:7px;border-radius:12px;width:max-content;margin:0 auto;
+  }
+  .case .mini i{width:26px;height:26px;border-radius:6px;background:#3a4a73;display:block}
+  .case .mini i.y{background:var(--yellow)}
+  .case figcaption{font-size:14px;font-weight:700;margin-top:6px;max-width:120px}
+  figure.case{margin:0}
+
+  /* ---------- Challenge / timer / quiz ---------- */
+  .challenge-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px}
+  @media(min-width:880px){ .challenge-grid{grid-template-columns:1fr 1fr;align-items:start} }
+  .timer-display{
+    font-family:"JetBrains Mono",monospace;font-weight:700;font-size:clamp(44px,9vw,64px);
+    text-align:center;line-height:1.15;margin:8px 0;
+  }
+  .timer-best{text-align:center;color:var(--muted);font-weight:600;min-height:26px}
+  .quiz-q{font-size:19px;font-weight:800;margin:6px 0 14px}
+  .quiz-opts{display:flex;flex-direction:column;gap:9px}
+  .quiz-opts button{
+    text-align:left;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);
+    border-radius:14px;padding:13px 16px;font-weight:600;font-size:16.5px;min-height:54px;
+  }
+  .quiz-opts button.right{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+  .quiz-opts button.wrong{background:#fde3e3;border-color:var(--red);color:#a11d1d}
+  @media (prefers-color-scheme: dark){ .quiz-opts button.wrong{background:#3d1414;color:#ff9c9c} }
+  .quiz-feedback{min-height:30px;font-weight:700;margin-top:12px}
+  .quiz-score{color:var(--muted);font-weight:600;font-size:15px}
+
+  /* ---------- Devices ---------- */
+  .device-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+  @media(min-width:820px){ .device-grid{grid-template-columns:repeat(3,1fr)} }
+  .device{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+  .device h3{font-family:"Baloo 2",sans-serif;font-size:21px}
+  .device ul{margin:8px 0 0;padding-left:20px}
+  .device li{margin:6px 0}
+  kbd{
+    font-family:"JetBrains Mono",monospace;font-weight:700;font-size:14px;
+    background:var(--chip);border:1.5px solid var(--line);border-bottom-width:3px;
+    border-radius:7px;padding:1px 8px;
+  }
+  footer{margin-top:44px;color:var(--muted);font-size:15px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>Học giải Rubik 3×3 <span class="hl">từ con số 0</span></h1>
+    <p class="lede">Bản tiếng Việt cho người mới: cầm khối thật làm theo từng bước, chỗ nào chưa hình dung được thì bấm xem công thức chạy chậm trên khối ảo. Học xong 7 bước là tự giải được cả khối.</p>
+    <div class="audience">
+      <span><b>Cho ai:</b> người mới &amp; trẻ em tự học</span>
+      <span><b>Cần:</b> 1 khối Rubik 3×3 thật</span>
+      <span><b>Dùng trên:</b> điện thoại · máy tính bảng · máy tính</span>
+    </div>
+    <div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </header>
+
+  <nav class="chips" aria-label="Mục lục">
+    <div class="inner">
+      <a href="#khoi-ao">Khối ảo</a>
+      <a href="#lam-quen">Làm quen</a>
+      <a href="#bay-buoc">7 bước giải</a>
+      <a href="#thu-thach">Thử thách</a>
+      <a href="#moi-may">Dùng trên mọi máy</a>
+    </div>
+  </nav>
+
+  <!-- ================= KHỐI ẢO ================= -->
+  <section id="khoi-ao">
+    <h2>Khối ảo để tập xoay</h2>
+    <p class="muted" style="max-width:64ch">Đây là khối Rubik trải phẳng: mặt <b>Trước</b> ở giữa, mặt <b>Trên</b> ở trên, mặt <b>Dưới</b> ở dưới. Bấm các nút xoay bên dưới để xem khối thay đổi, hoặc bấm <b>Xáo trộn</b> rồi tự giải thử ngay trên màn hình.</p>
+
+    <div class="lab">
+      <div class="cube-stage">
+        <div class="now-playing" id="nowPlaying" aria-live="polite">
+          <span class="np-label">Bấm một công thức ở các bước bên dưới để xem xoay chậm tại đây.</span>
+        </div>
+        <div class="net" id="net" role="img" aria-label="Khối Rubik ảo trải phẳng gồm 6 mặt: Trên, Trái, Trước, Phải, Sau, Dưới"></div>
+        <div class="cube-status" id="cubeStatus"></div>
+        <div class="cube-meta">
+          <span>Số bước đã xoay: <b id="moveCount">0</b></span>
+          <span id="cubeStateLabel">Khối đang nguyên</span>
+        </div>
+      </div>
+
+      <div class="lab-controls">
+        <div class="btn-row">
+          <button class="btn primary" id="scrambleBtn" type="button">Xáo trộn</button>
+          <button class="btn" id="resetBtn" type="button">Về nguyên</button>
+          <button class="btn" id="undoBtn" type="button">Hoàn tác</button>
+          <button class="btn" id="stopBtn" type="button" hidden>Dừng xem thử</button>
+        </div>
+        <div class="scramble-text" id="scrambleText"></div>
+        <div class="move-pad" id="movePad"></div>
+        <p class="muted" style="margin:0;font-size:15px">Mỗi hàng là một mặt: nút chữ cái xoay theo chiều kim đồng hồ, dấu <span class="mono">'</span> xoay ngược lại, số <span class="mono">2</span> xoay nửa vòng (180°). Trên máy tính có thể bấm phím <kbd>R</kbd> <kbd>U</kbd> <kbd>F</kbd>… giữ <kbd>Shift</kbd> để xoay ngược.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LÀM QUEN ================= -->
+  <section id="lam-quen">
+    <h2>Làm quen trước khi giải</h2>
+    <p class="muted" style="max-width:64ch">Khối Rubik chỉ có 3 loại mảnh. Nhớ được 3 điều này là đọc công thức nào cũng hiểu.</p>
+    <div class="parts">
+      <div class="part">
+        <div class="big">Tâm — 1 màu</div>
+        <p>Ô ở giữa mỗi mặt. Tâm <b>không bao giờ đổi vị trí</b> so với nhau, nên tâm màu gì thì cả mặt đó cuối cùng là màu ấy. Luôn nhìn tâm để biết mình đang cầm mặt nào.</p>
+      </div>
+      <div class="part">
+        <div class="big">Cạnh — 2 màu</div>
+        <p>Mảnh nằm giữa hai góc, có 2 màu. Cạnh đúng chỗ khi cả 2 màu khớp với 2 tâm bên cạnh nó.</p>
+      </div>
+      <div class="part">
+        <div class="big">Góc — 3 màu</div>
+        <p>Mảnh ở góc khối, có 3 màu. Góc đúng chỗ khi 3 màu của nó khớp với 3 tâm quanh nó.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:26px;font-size:20px">Ký hiệu xoay — học 6 chữ cái</h3>
+    <p class="muted">Mọi công thức Rubik trên thế giới đều viết bằng 6 chữ này. Chữ cái chỉ mặt cần xoay, tính theo cách mình đang cầm khối.</p>
+    <div class="notation-grid" id="notationGrid"></div>
+    <div class="rule-box">
+      <p>Quy tắc đọc: <span class="mono">R</span> = xoay mặt phải theo chiều kim đồng hồ (nhìn thẳng vào mặt phải) · <span class="mono">R'</span> = xoay ngược chiều kim đồng hồ · <span class="mono">R2</span> = xoay 180°. Mặt nào cũng đọc như vậy.</p>
+    </div>
+  </section>
+
+  <!-- ================= 7 BƯỚC ================= -->
+  <section id="bay-buoc">
+    <h2>7 bước giải cả khối</h2>
+    <p class="muted" style="max-width:64ch">Làm lần lượt từng bước, xong bước nào bấm “Đã làm được” để đánh dấu. Chưa quen thì cứ tập đi tập lại một bước vài lần rồi mới sang bước tiếp — ai học Rubik cũng vậy.</p>
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-text"><span id="progressText">Đã xong 0/7 bước</span> <span class="muted">· dấu đánh dấu chỉ tính trong lần mở trang này</span></div>
+    </div>
+    <div id="steps"></div>
+  </section>
+
+  <!-- ================= THỬ THÁCH ================= -->
+  <section id="thu-thach">
+    <h2>Thử thách nhỏ</h2>
+    <div class="challenge-grid">
+      <div class="card">
+        <h3>Bấm giờ giải khối</h3>
+        <p class="muted">Bấm <b>Xáo trộn mới</b>, xáo khối thật theo dãy ký hiệu hiện ra, rồi bấm <b>Bắt đầu</b>. Giải xong bấm <b>Dừng</b>.</p>
+        <div class="scramble-text" id="timerScramble" style="margin-bottom:6px"></div>
+        <div class="timer-display" id="timerDisplay">0:00.0</div>
+        <div class="timer-best" id="timerBest"></div>
+        <div class="btn-row" style="justify-content:center;margin-top:10px">
+          <button class="btn" id="timerScrambleBtn" type="button">Xáo trộn mới</button>
+          <button class="btn primary" id="timerBtn" type="button">Bắt đầu</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Đố vui ký hiệu</h3>
+        <div class="quiz-score" id="quizScore">Đúng 0 · Sai 0</div>
+        <div class="quiz-q" id="quizQ"></div>
+        <div class="quiz-opts" id="quizOpts"></div>
+        <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
+        <div class="btn-row">
+          <button class="btn primary" id="quizNext" type="button" hidden>Câu tiếp theo</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>Bài tập ngón tay: “công thức thần thánh”</h3>
+      <p>Trên khối đang nguyên, làm <span class="mono">R U R' U'</span> liên tục <b>6 lần</b> — khối sẽ tự về nguyên như cũ. Đây là bài tập xoay nhanh và đều tay mà người chơi Rubik nào cũng tập. Bấm nút dưới để xem khối ảo làm mẫu, rồi tập theo trên khối thật và đếm đủ 6 lần.</p>
+      <div class="btn-row">
+        <button class="btn primary play-alg" type="button" data-alg="R U R' U' R U R' U' R U R' U' R U R' U' R U R' U' R U R' U'" data-label="R U R' U' × 6 lần">Xem khối ảo làm 6 lần</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MỌI MÁY ================= -->
+  <section id="moi-may">
+    <h2>Dùng tiện trên mọi máy</h2>
+    <p style="max-width:64ch">Không cần cài ứng dụng riêng cho từng máy. Đây là <b>một bản web duy nhất</b>: mở cùng một đường link trên điện thoại, máy tính bảng hay máy tính đều dùng được, trang tự co giãn theo màn hình và nút bấm đủ to cho ngón tay.</p>
+    <div class="device-grid">
+      <div class="device">
+        <h3>Điện thoại</h3>
+        <ul>
+          <li>Mở link bằng trình duyệt, cầm dọc hay ngang đều được.</li>
+          <li>Muốn mở nhanh như ứng dụng: <b>iPhone</b> bấm nút Chia sẻ trong Safari → “Thêm vào Màn hình chính”. <b>Android</b> bấm menu ⋮ trong Chrome → “Thêm vào màn hình chính” / “Cài đặt ứng dụng”.</li>
+          <li>Để khối thật cạnh điện thoại, vừa nhìn bước vừa xoay theo.</li>
+        </ul>
+      </div>
+      <div class="device">
+        <h3>Máy tính bảng</h3>
+        <ul>
+          <li>Màn hình rộng hơn nên khối ảo và nút xoay nằm cạnh nhau, dễ nhìn công thức.</li>
+          <li>Dựng máy lên bàn, hai tay cầm khối thật — đây là cách học thoải mái nhất cho trẻ.</li>
+          <li>Ghim vào màn hình chính như điện thoại để lần sau bấm một chạm là học tiếp.</li>
+        </ul>
+      </div>
+      <div class="device">
+        <h3>Máy tính</h3>
+        <ul>
+          <li>Mở link trong trình duyệt bất kỳ, không cần cài đặt.</li>
+          <li>Xoay khối ảo bằng bàn phím: <kbd>R</kbd> <kbd>L</kbd> <kbd>U</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>B</kbd>, giữ <kbd>Shift</kbd> để xoay ngược chiều.</li>
+          <li>Lưu dấu trang (Ctrl+D / Cmd+D) để mở lại nhanh.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rule-box">
+      <p>Mẹo cho phụ huynh: cho con học từng bước một, mỗi buổi chỉ 1–2 bước, và để con tự bấm “Xem thử trên khối ảo” trước khi xoay khối thật. Giải được lần đầu thường mất vài buổi — đó là bình thường.</p>
+    </div>
+  </section>
+
+  <footer>Chúc bé sớm tự giải được khối Rubik đầu tiên của mình.</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ================= Cube model =================
+     Each sticker: pos [x,y,z], normal [x,y,z], color letter.
+     x: +1 right, y: +1 up, z: +1 front. Moves verified against
+     the standard beginner method (sexy move x6 = solved, etc.). */
+  var COLOR_HEX = {W:"#ffffff",Y:"#f5c518",G:"#1faa59",B:"#2470e0",R:"#e23b3b",O:"#f07d1a"};
+  var COLOR_VI  = {W:"trắng",Y:"vàng",G:"xanh lá",B:"xanh dương",R:"đỏ",O:"cam"};
+  var NORMAL_COLOR = {"0,1,0":"W","0,-1,0":"Y","0,0,1":"G","0,0,-1":"B","1,0,0":"R","-1,0,0":"O"};
+  var FACES = { // axis index, layer value, rotation sign for clockwise
+    R:{axis:0,layer:1,sign:1},  L:{axis:0,layer:-1,sign:-1},
+    U:{axis:1,layer:1,sign:1},  D:{axis:1,layer:-1,sign:-1},
+    F:{axis:2,layer:1,sign:1},  B:{axis:2,layer:-1,sign:-1}
+  };
+  function rot(v,axis,sign){
+    var x=v[0],y=v[1],z=v[2];
+    if(axis===0) return sign===1 ? [x,z,-y] : [x,-z,y];
+    if(axis===1) return sign===1 ? [-z,y,x] : [z,y,-x];
+    return sign===1 ? [y,-x,z] : [-y,x,z];
+  }
+  function solvedState(){
+    var s=[];
+    for(var x=-1;x<=1;x++)for(var y=-1;y<=1;y++)for(var z=-1;z<=1;z++){
+      if(x===0&&y===0&&z===0) continue;
+      var pos=[x,y,z];
+      Object.keys(NORMAL_COLOR).forEach(function(k){
+        var n=k.split(",").map(Number);
+        var ai=n[0]!==0?0:(n[1]!==0?1:2);
+        if(pos[ai]===n[ai]) s.push({pos:pos.slice(),n:n,c:NORMAL_COLOR[k]});
+      });
+    }
+    return s;
+  }
+  var state = solvedState();
+  var history = [];      // inverse moves for undo
+  var moveCount = 0;
+  var playing = false, playTimer = null;
+
+  function applyMove(m){
+    var f=FACES[m[0]];
+    var times = m.indexOf("2")>=0 ? 2 : (m.indexOf("'")>=0 ? 3 : 1);
+    for(var t=0;t<times;t++){
+      state.forEach(function(st){
+        if(st.pos[f.axis]===f.layer){
+          st.pos=rot(st.pos,f.axis,f.sign);
+          st.n=rot(st.n,f.axis,f.sign);
+        }
+      });
+    }
+  }
+  function inverse(m){
+    if(m.indexOf("2")>=0) return m;
+    return m.indexOf("'")>=0 ? m[0] : m+"'";
+  }
+  function isSolved(){
+    var byNormal={};
+    for(var i=0;i<state.length;i++){
+      var k=state[i].n.join(",");
+      if(byNormal[k] && byNormal[k]!==state[i].c) return false;
+      byNormal[k]=state[i].c;
+    }
+    return true;
+  }
+
+  /* ================= Net rendering ================= */
+  var FACE_DEFS = [
+    {key:"blank"},
+    {key:"U", label:"Trên",  normal:[0,1,0],  cell:function(r,c){return [c-1,1,r-1];}},
+    {key:"blank"},{key:"blank"},
+    {key:"L", label:"Trái",  normal:[-1,0,0], cell:function(r,c){return [-1,1-r,c-1];}},
+    {key:"F", label:"Trước", normal:[0,0,1],  cell:function(r,c){return [c-1,1-r,1];}},
+    {key:"R", label:"Phải",  normal:[1,0,0],  cell:function(r,c){return [1,1-r,1-c];}},
+    {key:"B", label:"Sau",   normal:[0,0,-1], cell:function(r,c){return [1-c,1-r,-1];}},
+    {key:"blank"},
+    {key:"D", label:"Dưới",  normal:[0,-1,0], cell:function(r,c){return [c-1,-1,1-r];}},
+    {key:"blank"},{key:"blank"}
+  ];
+  var netEl=document.getElementById("net");
+  var stickerEls=[]; // {el, normal, pos}
+  FACE_DEFS.forEach(function(fd){
+    var face=document.createElement("div");
+    face.className="face"+(fd.key==="blank"?" blank":"");
+    if(fd.key!=="blank"){
+      for(var r=0;r<3;r++)for(var c=0;c<3;c++){
+        var s=document.createElement("div");
+        s.className="sticker";
+        face.appendChild(s);
+        stickerEls.push({el:s,normal:fd.normal,pos:fd.cell(r,c)});
+      }
+      var lab=document.createElement("div");
+      lab.className="face-label"; lab.textContent=fd.label;
+      face.appendChild(lab);
+    }
+    netEl.appendChild(face);
+  });
+  var statusEl=document.getElementById("cubeStatus");
+  var countEl=document.getElementById("moveCount");
+  var stateLabelEl=document.getElementById("cubeStateLabel");
+  function render(){
+    stickerEls.forEach(function(se){
+      var found=null;
+      for(var i=0;i<state.length;i++){
+        var st=state[i];
+        if(st.pos[0]===se.pos[0]&&st.pos[1]===se.pos[1]&&st.pos[2]===se.pos[2]&&
+           st.n[0]===se.normal[0]&&st.n[1]===se.normal[1]&&st.n[2]===se.normal[2]){found=st;break;}
+      }
+      if(found) se.el.style.background=COLOR_HEX[found.c];
+    });
+    countEl.textContent=moveCount;
+    var solved=isSolved();
+    stateLabelEl.textContent=solved?"Khối đang nguyên":"Khối đang xáo trộn";
+    if(solved&&moveCount>0){
+      statusEl.textContent="Khối đã về nguyên. Giỏi lắm!";
+      statusEl.className="cube-status win";
+    }else{
+      statusEl.textContent="";
+      statusEl.className="cube-status";
+    }
+  }
+  function doMove(m,record){
+    applyMove(m);
+    if(record!==false){ history.push(inverse(m)); moveCount++; }
+    render();
+  }
+  function resetCube(){
+    stopPlayback();
+    state=solvedState(); history=[]; moveCount=0;
+    document.getElementById("scrambleText").className="scramble-text";
+    render();
+  }
+  function randomScramble(n){
+    var faces=["R","L","U","D","F","B"], mods=["","'","2"], out=[], last="";
+    while(out.length<n){
+      var f=faces[Math.floor(Math.random()*6)];
+      if(f===last) continue;
+      last=f;
+      out.push(f+mods[Math.floor(Math.random()*3)]);
+    }
+    return out;
+  }
+
+  /* ================= Move pad ================= */
+  var FACE_VI={U:"Trên",D:"Dưới",F:"Trước",B:"Sau",R:"Phải",L:"Trái"};
+  var FACE_COLOR={U:"W",D:"Y",F:"G",B:"B",R:"R",L:"O"};
+  var pad=document.getElementById("movePad");
+  ["U","F","R","L","B","D"].forEach(function(f){
+    var g=document.createElement("div"); g.className="move-group";
+    var head=document.createElement("div"); head.className="mg-head";
+    var dot=document.createElement("span"); dot.className="dot";
+    dot.style.background=COLOR_HEX[FACE_COLOR[f]];
+    head.appendChild(dot);
+    head.appendChild(document.createTextNode(f+" · "+FACE_VI[f]));
+    g.appendChild(head);
+    var btns=document.createElement("div"); btns.className="mg-btns";
+    [f,f+"'",f+"2"].forEach(function(m){
+      var b=document.createElement("button");
+      b.type="button"; b.textContent=m;
+      b.setAttribute("aria-label","Xoay "+m+" mặt "+FACE_VI[f].toLowerCase());
+      b.addEventListener("click",function(){ if(!playing) doMove(m); });
+      btns.appendChild(b);
+    });
+    g.appendChild(btns);
+    pad.appendChild(g);
+  });
+
+  document.getElementById("scrambleBtn").addEventListener("click",function(){
+    resetCube();
+    var scr=randomScramble(20);
+    scr.forEach(function(m){ applyMove(m); });
+    history=[]; moveCount=0;
+    var box=document.getElementById("scrambleText");
+    box.innerHTML="<b>Dãy xáo trộn:</b> "+scr.join(" ");
+    box.className="scramble-text show";
+    render();
+  });
+  document.getElementById("resetBtn").addEventListener("click",resetCube);
+  document.getElementById("undoBtn").addEventListener("click",function(){
+    if(playing||!history.length) return;
+    applyMove(history.pop());
+    if(moveCount>0) moveCount--;
+    render();
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey||playing) return;
+    var k=e.key.toUpperCase();
+    if(FACES[k]){ doMove(e.shiftKey?k+"'":k); }
+  });
+
+  /* ================= Algorithm playback ================= */
+  var npEl=document.getElementById("nowPlaying");
+  var stopBtn=document.getElementById("stopBtn");
+  function stopPlayback(){
+    if(playTimer) clearTimeout(playTimer);
+    playTimer=null; playing=false; stopBtn.hidden=true;
+  }
+  stopBtn.addEventListener("click",stopPlayback);
+  function playAlg(alg,label){
+    stopPlayback();
+    state=solvedState(); history=[]; moveCount=0;
+    document.getElementById("scrambleText").className="scramble-text";
+    render();
+    var moves=alg.trim().split(/\s+/);
+    npEl.innerHTML="";
+    var lab=document.createElement("span");
+    lab.className="np-label"; lab.textContent=(label||"Công thức")+":";
+    npEl.appendChild(lab);
+    var chips=moves.map(function(m){
+      var s=document.createElement("span");
+      s.className="np-chip"; s.textContent=m;
+      npEl.appendChild(s); return s;
+    });
+    document.getElementById("khoi-ao").scrollIntoView({behavior:"smooth",block:"start"});
+    playing=true; stopBtn.hidden=false;
+    var i=0;
+    function step(){
+      if(!playing) return;
+      if(i>0){ chips[i-1].classList.remove("on"); chips[i-1].classList.add("done"); }
+      if(i>=moves.length){ stopPlayback(); return; }
+      chips[i].classList.add("on");
+      applyMove(moves[i]); moveCount++; render();
+      i++;
+      playTimer=setTimeout(step,620);
+    }
+    playTimer=setTimeout(step,650);
+  }
+  document.querySelectorAll(".play-alg").forEach(function(b){
+    b.addEventListener("click",function(){ playAlg(b.dataset.alg,b.dataset.label); });
+  });
+
+  /* ================= Notation cards ================= */
+  var NOTATION=[
+    ["U","Up — mặt Trên","Xoay tầng trên cùng. U là xoay sang trái (nhìn từ trên xuống, theo chiều kim đồng hồ)."],
+    ["D","Down — mặt Dưới","Xoay tầng dưới cùng. Nhìn từ dưới lên để xác định chiều kim đồng hồ."],
+    ["F","Front — mặt Trước","Mặt đang hướng về phía mình. F là xoay theo chiều kim đồng hồ."],
+    ["B","Back — mặt Sau","Mặt ở phía sau, không nhìn thấy. Xoay như thể đang nhìn thẳng vào mặt sau."],
+    ["R","Right — mặt Phải","Xoay cột bên phải. R đẩy cạnh trước lên trên; R' kéo xuống."],
+    ["L","Left — mặt Trái","Xoay cột bên trái. L kéo cạnh trước xuống; L' đẩy lên."]
+  ];
+  var ng=document.getElementById("notationGrid");
+  NOTATION.forEach(function(n){
+    var d=document.createElement("div"); d.className="notation-item";
+    d.innerHTML='<div class="letter">'+n[0]+'</div><div><h3 style="margin:0 0 2px;font-size:16.5px">'+n[1]+'</h3><p class="muted">'+n[2]+'</p></div>';
+    ng.appendChild(d);
+  });
+
+  /* ================= 7 steps ================= */
+  function algBox(name,alg,note){
+    var chips=alg.split(/\s+/).map(function(m){return "<span>"+m+"</span>";}).join("");
+    return '<div class="alg-box"><div class="alg-name">'+name+'</div><div class="alg-chips">'+chips+'</div>'+
+      (note?'<p class="alg-note">'+note+'</p>':'')+'</div>';
+  }
+  function caseDiagram(cells,caption){
+    var inner="";
+    for(var i=0;i<9;i++) inner+='<i class="'+(cells.indexOf(i)>=0?"y":"")+'"></i>';
+    return '<figure class="case"><div class="mini">'+inner+'</div><figcaption>'+caption+'</figcaption></figure>';
+  }
+  var STEP_COLORS=["#e23b3b","#f07d1a","#d9a400","#1faa59","#2470e0","#7b4fd0","#16233f"];
+  var STEPS=[
+    {
+      title:"Dấu cộng trắng (làm “hoa cúc” trước)",
+      goal:"Mục tiêu: 4 cạnh trắng quanh tâm trắng, và màu còn lại của mỗi cạnh khớp với tâm bên cạnh.",
+      body:
+        "<ol>"+
+        "<li>Cầm khối cho <b>tâm vàng ở trên</b>. Đưa 4 cạnh có màu trắng về quanh tâm vàng, mặt trắng hướng lên trên — trông như bông hoa cúc. Bước này cứ xoay tự do, chưa cần công thức.</li>"+
+        "<li>Xoay mặt trên cho đến khi màu còn lại của một “cánh hoa” khớp với tâm của mặt bên ngay dưới nó.</li>"+
+        "<li>Xoay mặt bên đó <b>180°</b> (ví dụ <span class='mono'>F2</span>) để đưa cánh hoa xuống mặt dưới.</li>"+
+        "<li>Làm vậy với cả 4 cánh. Lật khối lại: mặt trắng có dấu cộng và các cạnh khớp màu với tâm bên.</li>"+
+        "</ol>"+
+        algBox("Đưa một cánh hoa xuống","F2","Mặt trước chỉ là ví dụ — cánh hoa ở mặt nào thì xoay mặt đó 180°.")+
+        "<div class='tip'><b>Mẹo:</b> cánh hoa chưa khớp tâm thì chỉ xoay mặt trên (U) để tìm đúng vị trí, đừng xoay lung tung các mặt bên.</div>",
+      algs:[["Xem thử F2","F2","F2 — đưa cánh hoa xuống"]]
+    },
+    {
+      title:"Bốn góc trắng — xong tầng 1",
+      goal:"Mục tiêu: mặt trắng hoàn chỉnh và hàng trên của 4 mặt bên khớp màu với tâm.",
+      body:
+        "<p>Cầm khối <b>mặt trắng ở trên</b>.</p>"+
+        "<ol>"+
+        "<li>Tìm một góc có màu trắng ở tầng trên. Nhìn 2 màu còn lại của nó để biết nó thuộc về vị trí nào (giữa 2 tâm có đúng 2 màu đó).</li>"+
+        "<li>Xoay mặt trên đưa góc đó về ngay trên vị trí của nó, ở phía <b>trước-phải</b> của mình.</li>"+
+        "<li>Lặp lại công thức dưới đây cho đến khi góc chui vào đúng chỗ và mặt trắng hướng lên trên (thường 1, 3 hoặc 5 lần).</li>"+
+        "<li>Làm với cả 4 góc. Góc trắng nào đang nằm sai ở tầng dưới thì đưa vị trí đó ra trước-phải và làm công thức 1 lần để đẩy nó lên trên.</li>"+
+        "</ol>"+
+        algBox("Công thức thần thánh","R U R' U'","Lặp lại, không đổi cách cầm khối giữa chừng.")+
+        "<div class='tip'><b>Mẹo:</b> đây là công thức dùng nhiều nhất khi học Rubik. Tập cho tay quen nhịp R – U – R' – U'.</div>",
+      algs:[["Xem thử công thức","R U R' U'","R U R' U'"]]
+    },
+    {
+      title:"Cạnh tầng giữa — xong 2 tầng",
+      goal:"Mục tiêu: 2 tầng dưới hoàn chỉnh. Từ bước này lật khối lại: mặt vàng ở trên, mặt trắng ở dưới, và giữ nguyên như vậy đến cuối.",
+      body:
+        "<ol>"+
+        "<li>Ở mặt trên, tìm cạnh <b>không có màu vàng</b> (cạnh của tầng giữa). Xoay mặt trên cho màu mặt bên của cạnh khớp với tâm bên dưới nó, tạo thành một cột dọc cùng màu.</li>"+
+        "<li>Nhìn màu còn lại của cạnh (màu hướng lên trên): nếu nó khớp với tâm bên <b>phải</b> thì dùng công thức chèn phải; khớp tâm bên <b>trái</b> thì chèn trái.</li>"+
+        "<li>Lặp lại cho 4 cạnh. Cạnh nào kẹt sai chỗ ở tầng giữa thì dùng một trong hai công thức tại vị trí đó để đẩy nó lên mặt trên, rồi chèn lại cho đúng.</li>"+
+        "</ol>"+
+        algBox("Chèn cạnh sang phải","U R U' R' U' F' U F","")+
+        algBox("Chèn cạnh sang trái","U' L' U L U F U' F'","Hai công thức là hình ảnh gương của nhau.")+
+        "<div class='tip'><b>Mẹo:</b> nếu mặt trên chỉ còn cạnh có màu vàng mà tầng giữa chưa xong, nghĩa là có cạnh đang kẹt sai chỗ — đẩy nó ra như hướng dẫn ở trên.</div>",
+      algs:[["Xem thử chèn phải","U R U' R' U' F' U F","Chèn phải"],["Xem thử chèn trái","U' L' U L U F U' F'","Chèn trái"]]
+    },
+    {
+      title:"Dấu cộng vàng",
+      goal:"Mục tiêu: trên mặt vàng có dấu cộng (tâm + 4 cạnh vàng hướng lên). Góc chưa cần đúng.",
+      body:
+        "<p>Nhìn mặt trên, bé sẽ thấy một trong 4 hình dưới đây. Cầm khối đúng hướng như hình rồi làm công thức; hình sẽ tiến dần thành dấu cộng. Tối đa 3 lần.</p>"+
+        "<div class='case-row'>"+
+          caseDiagram([4],"Chấm: làm công thức 1 lần")+
+          caseDiagram([1,3,4],"Chữ L: hai cánh ở phía sau và bên trái")+
+          caseDiagram([3,4,5],"Đường thẳng: nằm ngang trái–phải")+
+          caseDiagram([1,3,4,5,7],"Dấu cộng: xong bước này")+
+        "</div>"+
+        algBox("Công thức dấu cộng","F R U R' U' F'","Chữ L phải ở góc sau-trái, đường thẳng phải nằm ngang. Cầm sai hướng thì hình không tiến triển.")+
+        "<div class='tip'><b>Mẹo:</b> chỉ quan tâm 4 cạnh của dấu cộng, đừng lo các góc vàng đang ở đâu.</div>",
+      algs:[["Xem thử công thức","F R U R' U' F'","F R U R' U' F'"]]
+    },
+    {
+      title:"Khớp cạnh vàng với tâm bên",
+      goal:"Mục tiêu: 4 cạnh của dấu cộng vàng khớp màu với 4 tâm bên dưới chúng.",
+      body:
+        "<ol>"+
+        "<li>Xoay mặt trên (U) cho đến khi có <b>ít nhất 2 cạnh</b> khớp màu với tâm bên.</li>"+
+        "<li>Nếu 2 cạnh khớp nằm <b>kề nhau</b>: xoay cả khối để hai cạnh đúng đó ở phía <b>sau</b> và bên <b>phải</b>, rồi làm công thức — hai cạnh còn lại sẽ đổi chỗ cho nhau.</li>"+
+        "<li>Nếu 2 cạnh khớp nằm <b>đối diện nhau</b>: làm công thức 1 lần ở bất kỳ hướng nào, rồi quay lại bước 1.</li>"+
+        "</ol>"+
+        algBox("Đổi chỗ hai cạnh trước và trái","R U R' U R U2 R' U","Công thức đổi chỗ cạnh phía trước với cạnh bên trái, giữ nguyên hai cạnh sau và phải.")+
+        "<div class='tip'><b>Mẹo:</b> phân biệt “xoay mặt trên” (chỉ tầng trên quay) với “xoay cả khối” (đổi hướng cầm). Bước này dùng cả hai.</div>",
+      algs:[["Xem thử công thức","R U R' U R U2 R' U","Đổi cạnh vàng"]]
+    },
+    {
+      title:"Đưa góc vàng về đúng vị trí",
+      goal:"Mục tiêu: mỗi góc ở tầng trên nằm đúng vị trí của nó (3 màu khớp 3 tâm quanh nó), dù mặt vàng chưa hướng lên.",
+      body:
+        "<ol>"+
+        "<li>Tìm một góc đã ở đúng vị trí: 3 màu của nó khớp với 3 tâm quanh nó, thứ tự hướng nào cũng được.</li>"+
+        "<li>Xoay cả khối để góc đúng đó ở phía <b>trước-phải</b>, rồi làm công thức. Góc trước-phải giữ nguyên, 3 góc còn lại quay vòng.</li>"+
+        "<li>Kiểm tra lại; nếu chưa xong thì làm lại một lần nữa (tối đa 2 lần). Nếu <b>không góc nào</b> đúng vị trí, cứ làm công thức 1 lần ở hướng bất kỳ rồi tìm lại.</li>"+
+        "</ol>"+
+        algBox("Quay vòng 3 góc","U R U' L' U R' U' L","")+
+        "<div class='tip'><b>Mẹo:</b> ở bước này đừng quan tâm mặt vàng của góc hướng đi đâu, chỉ nhìn 3 màu của góc có đúng “nhà” của nó không.</div>",
+      algs:[["Xem thử công thức","U R U' L' U R' U' L","Quay vòng 3 góc"]]
+    },
+    {
+      title:"Lật góc vàng — về đích",
+      goal:"Mục tiêu: mặt vàng hoàn chỉnh, cả khối giải xong.",
+      body:
+        "<p><b>Quan trọng:</b> từ đây giữ nguyên cách cầm khối, không xoay cả khối nữa. Chỉ xoay mặt trên để đưa từng góc về phía trước-phải.</p>"+
+        "<ol>"+
+        "<li>Nhìn góc ở phía <b>trước-phải</b> trên mặt trên. Nếu mặt vàng của nó chưa hướng lên, lặp công thức dưới đây cho đến khi vàng hướng lên (2 hoặc 4 lần).</li>"+
+        "<li>Xoay mặt trên (<span class='mono'>U</span>) đưa góc tiếp theo về phía trước-phải, làm tiếp như vậy.</li>"+
+        "<li>Làm đủ 4 góc, rồi xoay mặt trên cho các mặt bên khớp màu — khối đã giải xong!</li>"+
+        "</ol>"+
+        algBox("Lật một góc","R' D' R D","Lặp lại tại cùng một góc cho đến khi mặt vàng hướng lên.")+
+        "<div class='tip'><b>Đừng hoảng:</b> trong lúc lật góc, phần dưới của khối trông sẽ rối tung — đó là bình thường. Cứ làm đúng trình tự, đến góc cuối cùng khối tự về nguyên.</div>",
+      algs:[["Xem thử công thức","R' D' R D","R' D' R D"]]
+    }
+  ];
+
+  var stepsEl=document.getElementById("steps");
+  var doneCount=0;
+  function updateProgress(){
+    document.getElementById("progressFill").style.width=(doneCount/7*100)+"%";
+    document.getElementById("progressText").textContent=
+      doneCount===7 ? "Đã xong 7/7 bước — tự giải được cả khối rồi!" : "Đã xong "+doneCount+"/7 bước";
+  }
+  STEPS.forEach(function(step,i){
+    var card=document.createElement("article");
+    card.className="step";
+    var actions=step.algs.map(function(a){
+      return '<button class="btn play-alg" type="button" data-alg="'+a[1]+'" data-label="'+a[2]+'">'+a[0]+' trên khối ảo</button>';
+    }).join("");
+    card.innerHTML=
+      '<div class="step-head"><div class="step-num" style="background:'+STEP_COLORS[i]+'">'+(i+1)+'</div>'+
+      '<div><h3>'+step.title+'</h3><p class="step-goal">'+step.goal+'</p></div></div>'+
+      step.body+
+      '<div class="step-actions">'+actions+
+      '<button class="btn done-btn" type="button" aria-pressed="false">Đã làm được bước này</button></div>';
+    stepsEl.appendChild(card);
+    var doneBtn=card.querySelector(".done-btn");
+    doneBtn.addEventListener("click",function(){
+      var on=doneBtn.getAttribute("aria-pressed")==="true";
+      doneBtn.setAttribute("aria-pressed",String(!on));
+      doneBtn.textContent=!on?"Đã xong bước này ✓":"Đã làm được bước này";
+      doneCount+=!on?1:-1;
+      updateProgress();
+    });
+  });
+  // bind playback for dynamically added buttons
+  stepsEl.querySelectorAll(".play-alg").forEach(function(b){
+    b.addEventListener("click",function(){ playAlg(b.dataset.alg,b.dataset.label); });
+  });
+  updateProgress();
+
+  /* ================= Timer ================= */
+  var timerBtn=document.getElementById("timerBtn");
+  var timerDisplay=document.getElementById("timerDisplay");
+  var timerBestEl=document.getElementById("timerBest");
+  var timerStart=null,timerInt=null,best=null;
+  function fmt(ms){
+    var s=ms/1000, m=Math.floor(s/60), sec=(s-m*60).toFixed(1);
+    if(sec<10) sec="0"+sec;
+    return m+":"+sec;
+  }
+  document.getElementById("timerScrambleBtn").addEventListener("click",function(){
+    var box=document.getElementById("timerScramble");
+    box.innerHTML="<b>Xáo khối thật theo:</b> "+randomScramble(20).join(" ");
+    box.className="scramble-text show";
+    timerDisplay.textContent="0:00.0";
+  });
+  timerBtn.addEventListener("click",function(){
+    if(timerStart===null){
+      timerStart=performance.now();
+      timerBtn.textContent="Dừng";
+      timerInt=setInterval(function(){
+        timerDisplay.textContent=fmt(performance.now()-timerStart);
+      },47);
+    }else{
+      clearInterval(timerInt);
+      var ms=performance.now()-timerStart;
+      timerStart=null;
+      timerDisplay.textContent=fmt(ms);
+      timerBtn.textContent="Bắt đầu";
+      if(best===null||ms<best){
+        best=ms;
+        timerBestEl.textContent="Kỷ lục trong lần mở này: "+fmt(best);
+      }
+    }
+  });
+
+  /* ================= Quiz ================= */
+  var QUIZ=[
+    {q:"Ký hiệu R' nghĩa là gì?",opts:["Xoay mặt phải ngược chiều kim đồng hồ","Xoay mặt phải 2 lần","Xoay mặt trái theo chiều kim đồng hồ"],a:0},
+    {q:"Ký hiệu U2 nghĩa là gì?",opts:["Xoay mặt trên 2 vòng","Xoay mặt trên 180° (nửa vòng)","Xoay mặt dưới 180°"],a:1},
+    {q:"Tâm của một mặt màu đỏ thì khi giải xong, cả mặt đó màu gì?",opts:["Màu trắng","Màu đỏ","Màu nào cũng được"],a:1},
+    {q:"Mảnh góc của khối Rubik có mấy màu?",opts:["1 màu","2 màu","3 màu"],a:2},
+    {q:"Mảnh cạnh của khối Rubik có mấy màu?",opts:["2 màu","3 màu","4 màu"],a:0},
+    {q:"Chữ F trong công thức chỉ mặt nào?",opts:["Mặt sau","Mặt trước","Mặt phải"],a:1},
+    {q:"Chữ L trong công thức chỉ mặt nào?",opts:["Mặt trái","Mặt trên","Mặt dưới"],a:0},
+    {q:"Từ khối đang nguyên, làm R U R' U' đủ 6 lần thì khối thế nào?",opts:["Rối hơn nữa","Về nguyên như cũ","Chỉ còn một mặt đúng"],a:1},
+    {q:"Bộ phận nào của khối không bao giờ đổi vị trí so với nhau?",opts:["Các góc","Các cạnh","Các tâm"],a:2},
+    {q:"Ký hiệu D chỉ mặt nào?",opts:["Mặt dưới","Mặt sau","Mặt phải"],a:0}
+  ];
+  var quizQ=document.getElementById("quizQ"),quizOpts=document.getElementById("quizOpts"),
+      quizFb=document.getElementById("quizFeedback"),quizNext=document.getElementById("quizNext"),
+      quizScore=document.getElementById("quizScore");
+  var qRight=0,qWrong=0,lastQ=-1;
+  function shuffle(arr){
+    for(var i=arr.length-1;i>0;i--){
+      var j=Math.floor(Math.random()*(i+1)),t=arr[i];arr[i]=arr[j];arr[j]=t;
+    }
+    return arr;
+  }
+  function nextQuestion(){
+    var idx;
+    do{ idx=Math.floor(Math.random()*QUIZ.length); }while(idx===lastQ);
+    lastQ=idx;
+    var item=QUIZ[idx];
+    quizQ.textContent=item.q;
+    quizFb.textContent="";
+    quizNext.hidden=true;
+    quizOpts.innerHTML="";
+    var opts=shuffle(item.opts.map(function(text,i){return {text:text,correct:i===item.a};}));
+    opts.forEach(function(o){
+      var b=document.createElement("button");
+      b.type="button"; b.textContent=o.text;
+      b.addEventListener("click",function(){
+        var buttons=quizOpts.querySelectorAll("button");
+        buttons.forEach(function(x){ x.disabled=true; });
+        if(o.correct){
+          b.classList.add("right"); qRight++;
+          quizFb.textContent="Đúng rồi!";
+        }else{
+          b.classList.add("wrong"); qWrong++;
+          buttons.forEach(function(x,i){ if(opts[i].correct) x.classList.add("right"); });
+          quizFb.textContent="Chưa đúng, đáp án đúng đã được tô xanh.";
+        }
+        quizScore.textContent="Đúng "+qRight+" · Sai "+qWrong;
+        quizNext.hidden=false;
+      });
+      quizOpts.appendChild(b);
+    });
+  }
+  quizNext.addEventListener("click",nextQuestion);
+  nextQuestion();
+
+  render();
+})();
+</script>
+</body>
+</html>
