@@ -37,9 +37,10 @@
   }
   button{font:inherit;cursor:pointer;min-height:48px}
   button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-  .wrap{max-width:1060px;margin:0 auto;padding:0 16px 64px}
-  section{scroll-margin-top:152px}
-  @media(min-width:720px){ section{scroll-margin-top:78px} }
+  .wrap{max-width:1280px;margin:0 auto;padding:0 16px 64px}
+  section{scroll-margin-top:362px}
+  @media(min-width:641px) and (max-width:1023px){ section{scroll-margin-top:372px} }
+  @media(min-width:1024px){ section{scroll-margin-top:84px} }
 
   /* ---------- Hero ---------- */
   .hero{padding:28px 0 8px}
@@ -172,8 +173,8 @@
 
   /* ---------- Notation ---------- */
   .notation-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
-  @media(min-width:640px){ .notation-grid{grid-template-columns:1fr 1fr} }
-  @media(min-width:920px){ .notation-grid{grid-template-columns:repeat(3,1fr)} }
+  @container (min-width:560px){ .notation-grid{grid-template-columns:1fr 1fr} }
+  @container (min-width:860px){ .notation-grid{grid-template-columns:repeat(3,1fr)} }
   .notation-item{display:flex;gap:13px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px}
   .notation-item .letter{
     font-family:"JetBrains Mono",monospace;font-weight:700;font-size:24px;flex:0 0 auto;
@@ -182,7 +183,7 @@
   }
   .notation-item p{margin:0;font-size:15.5px}
   .parts{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
-  @media(min-width:760px){ .parts{grid-template-columns:repeat(3,1fr)} }
+  @container (min-width:640px){ .parts{grid-template-columns:repeat(3,1fr)} }
   .part{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px}
   .part .big{font-family:"Baloo 2",sans-serif;font-size:21px;font-weight:800}
   .part p{margin:4px 0 0;color:var(--muted);font-size:15.5px}
@@ -232,7 +233,7 @@
 
   /* ---------- Challenge / timer / quiz ---------- */
   .challenge-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px}
-  @media(min-width:880px){ .challenge-grid{grid-template-columns:1fr 1fr;align-items:start} }
+  @container (min-width:640px){ .challenge-grid{grid-template-columns:1fr 1fr;align-items:start} }
   .timer-display{
     font-family:"JetBrains Mono",monospace;font-weight:700;font-size:clamp(44px,9vw,64px);
     text-align:center;line-height:1.15;margin:8px 0;
@@ -252,7 +253,7 @@
 
   /* ---------- Devices ---------- */
   .device-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
-  @media(min-width:820px){ .device-grid{grid-template-columns:repeat(3,1fr)} }
+  @container (min-width:680px){ .device-grid{grid-template-columns:repeat(3,1fr)} }
   .device{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
   .device h3{font-family:"Baloo 2",sans-serif;font-size:21px}
   .device ul{margin:8px 0 0;padding-left:20px}
@@ -263,6 +264,134 @@
     border-radius:7px;padding:1px 8px;
   }
   footer{margin-top:44px;color:var(--muted);font-size:15px;text-align:center}
+  /* ---------- Pinned practice: cube stays beside the lesson ---------- */
+  .learn-layout{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+  @media(min-width:1024px){ .learn-layout{grid-template-columns:460px minmax(0,1fr);gap:26px} }
+  .practice{
+    position:sticky;top:6px;z-index:35;scroll-margin-top:8px;
+    background:var(--card);border:1.5px solid var(--line);border-radius:20px;
+    padding:14px;box-shadow:var(--shadow);
+    max-height:calc(100dvh - 12px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+  }
+  @media(min-width:1024px){ .practice{top:78px;max-height:calc(100dvh - 94px);padding:16px} }
+  .practice.flash{box-shadow:0 0 0 3px var(--yellow),var(--shadow)}
+  .practice-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .practice h2{margin:0;font-size:22px}
+  .practice-head-btns{display:flex;gap:7px;flex:0 0 auto}
+  .head-btn{
+    min-height:40px;background:var(--card2);border:1.5px solid var(--line);color:var(--ink);
+    border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:700;white-space:nowrap;
+  }
+  .head-btn:active{background:var(--chip)}
+  #collapseBtn{display:none}
+  .practice-intro{color:var(--muted);font-size:14.5px;margin:8px 0 0}
+  .lab{display:flex;flex-direction:column;align-items:stretch;gap:12px;margin-top:12px}
+  .cube-stage{padding:14px}
+  .now-playing{min-height:34px;margin-bottom:8px;max-height:92px;overflow-y:auto}
+  .cube-views{flex-direction:row;gap:14px;align-items:flex-start}
+  .view-col{gap:7px}
+  .view-label{white-space:nowrap;font-size:12.5px}
+  .scene{--cube:128px;width:calc(var(--cube) + 60px);height:calc(var(--cube) + 60px)}
+  .cube3d{--half:calc(var(--cube) / 2);width:var(--cube);height:var(--cube);margin:30px auto}
+  .net-col{flex:1 1 0;width:auto;min-width:0}
+  .net{width:100%;max-width:300px;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .face{grid-template-columns:repeat(3,minmax(0,1fr));min-width:0}
+  .face-label{white-space:nowrap;overflow:hidden;font-size:10px;letter-spacing:.02em}
+  .cube-status{margin-top:8px;min-height:24px;font-size:14.5px;color:#a9b8d6}
+  .lab-controls{gap:10px;width:100%}
+  .lab-controls .btn-row{width:100%}
+  .lab-controls .btn{flex:1 1 auto;padding:9px 10px;font-size:15px}
+  #padToggleBtn{display:none}
+  #padToggleBtn[aria-expanded="true"]{background:var(--chip);border-color:var(--accent)}
+  .move-pad{grid-template-columns:repeat(3,1fr);gap:8px}
+  .move-group{padding:8px}
+  .move-group .mg-head{font-size:14px;margin-bottom:6px}
+  .mg-btns button{min-height:46px;font-size:16px}
+  .lab-hint{margin:0;font-size:14px;color:var(--muted)}
+  .learn-main{min-width:0;container-type:inline-size}
+  .learn-main>section:first-child h2{margin-top:4px}
+
+  @media(max-width:1023px){
+    nav.chips{position:static}
+    .practice{padding:10px 12px;border-radius:18px}
+    #collapseBtn{display:inline-flex;align-items:center}
+    .practice.collapsed .practice-body{display:none}
+    .practice h2{font-size:20px}
+    .practice-intro{display:none}
+    .practice-title-rest{display:none}
+    .lab{margin-top:10px;gap:10px}
+    .cube-stage{padding:10px 10px 8px}
+    .now-playing{display:none}
+    .now-playing.show{display:flex;max-height:58px}
+    .np-chip{font-size:14px;padding:3px 8px}
+    .now-playing .np-label{font-size:13px}
+    .view-label{display:none}
+    .cube-views{gap:10px}
+    .scene{--cube:92px;width:calc(var(--cube) + 36px);height:calc(var(--cube) + 36px)}
+    .cube3d{margin:18px auto}
+    .net{max-width:176px}
+    .face-label{font-size:9.5px}
+    .cube-status{font-size:13.5px;min-height:20px;margin-top:6px}
+    .lab-controls .btn-row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+    .lab-controls .btn{font-size:12.5px;line-height:1.25;padding:8px 2px;min-height:48px}
+    .lab-controls #stopBtn{grid-column:1/-1}
+    #padToggleBtn{display:block}
+    .move-pad{display:none;grid-template-columns:repeat(2,1fr);max-height:38dvh;overflow-y:auto;padding-right:2px}
+    .move-pad.open{display:grid}
+    .lab-hint{display:none}
+    .scramble-text{font-size:13.5px;padding:8px 10px}
+    .learn-main>section:first-child h2{margin-top:18px}
+  }
+  @media(min-width:641px) and (max-width:1023px){
+    .scene{--cube:128px;width:calc(var(--cube) + 48px);height:calc(var(--cube) + 48px)}
+    .cube3d{margin:24px auto}
+    .net{max-width:240px}
+  }
+  @media(max-width:640px){
+    .practice h2{font-size:19px}
+    .head-btn{padding:6px 8px;font-size:13px}
+    .scene{--cube:88px}
+    .net{max-width:168px}
+  }
+  @media(max-width:380px){
+    .practice h2{font-size:18px}
+    .head-btn{padding:6px 6px;font-size:12.5px}
+    .scene{--cube:80px}
+    .face-label{font-size:9px}
+  }
+  @media(max-width:1023px) and (max-height:500px){
+    .scene{--cube:76px}
+    .net{max-width:150px}
+    .lab-controls .btn{min-height:42px}
+  }
+  /* ---------- Thử giải: solution panel ---------- */
+  .solution-box{background:var(--card2);border:1.5px dashed var(--accent);border-radius:16px;padding:13px 14px}
+  .solution-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .solution-head b{font-size:16.5px}
+  .solution-close{
+    min-height:36px;width:36px;flex:0 0 auto;border-radius:999px;padding:2px;
+    border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;
+  }
+  .solution-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;max-height:118px;overflow-y:auto}
+  .solution-chips span{
+    font-family:"JetBrains Mono",monospace;font-weight:700;font-size:15.5px;
+    background:var(--navy);color:#fff;border-radius:8px;padding:3px 9px;min-width:38px;text-align:center;
+    transition:background .15s,color .15s,transform .15s;
+  }
+  .solution-chips span.on{background:var(--yellow);color:#16233f;transform:scale(1.15)}
+  .solution-chips span.done{opacity:.4}
+  .solution-explain{
+    margin:10px 0 0;background:var(--warn-bg);color:var(--warn-ink);
+    border-radius:12px;padding:10px 12px;font-size:15.5px;font-weight:600;line-height:1.5;
+  }
+  .solution-explain .mono{font-size:17px}
+  .solution-progress{margin:10px 0 0;color:var(--muted);font-size:14.5px;font-weight:600}
+  .lab-controls .solution-actions{display:flex;margin-top:10px}
+  .solution-actions .btn{flex:1 1 0}
+  @media(max-width:640px){
+    .solution-chips{max-height:76px}
+    .solution-explain{font-size:14.5px;padding:8px 10px}
+  }
 </style>
 </head>
 <body>
@@ -289,15 +418,23 @@
     </div>
   </nav>
 
-  <!-- ================= KHỐI ẢO ================= -->
-  <section id="khoi-ao">
-    <h2>Khối ảo để tập xoay</h2>
-    <p class="muted" style="max-width:64ch">Bên trái là <b>khối 3D</b> — kéo bằng chuột hoặc ngón tay để xoay xem mọi phía. Bên cạnh là <b>6 mặt trải phẳng</b>: mặt <b>Trước</b> ở giữa, mặt <b>Trên</b> ở trên, mặt <b>Dưới</b> ở dưới, để nhìn thấy cả những mặt đang khuất. Hai hình luôn khớp nhau: bấm các nút xoay là cả hai cùng thay đổi, hoặc bấm <b>Xáo trộn</b> rồi tự giải thử ngay trên màn hình.</p>
+  <div class="learn-layout">
+  <!-- ================= KHỐI ẢO (ghim cạnh bài học) ================= -->
+  <aside class="practice" id="khoi-ao" aria-label="Khối ảo để thực hành">
+    <div class="practice-head">
+      <h2>Khối ảo<span class="practice-title-rest"> để tập xoay</span></h2>
+      <div class="practice-head-btns">
+        <button class="head-btn" id="resetViewBtn" type="button">↺ Góc nhìn</button>
+        <button class="head-btn" id="collapseBtn" type="button" aria-expanded="true">Thu gọn</button>
+      </div>
+    </div>
+    <div class="practice-body">
+    <p class="practice-intro"><b>Khối 3D</b> kéo để xoay, bên cạnh là <b>6 mặt trải phẳng</b>. Cuộn đọc bài, khối vẫn ở đây để xem công thức và tập xoay ngay.</p>
 
     <div class="lab">
       <div class="cube-stage">
         <div class="now-playing" id="nowPlaying" aria-live="polite">
-          <span class="np-label">Bấm một công thức ở các bước bên dưới để xem xoay chậm tại đây.</span>
+          <span class="np-label">Bấm công thức trong bài để xem xoay chậm.</span>
         </div>
         <div class="cube-views">
           <div class="view-col">
@@ -305,18 +442,13 @@
             <div class="scene" id="scene" role="img" aria-label="Khối Rubik 3D, kéo để xoay xem các mặt">
               <div class="cube3d" id="cube3d"></div>
             </div>
-            <button class="reset-view" id="resetViewBtn" type="button">Góc nhìn mặc định</button>
           </div>
           <div class="view-col net-col">
             <div class="view-label">6 mặt trải phẳng</div>
             <div class="net" id="net" role="img" aria-label="Khối Rubik ảo trải phẳng gồm 6 mặt: Trên, Trái, Trước, Phải, Sau, Dưới"></div>
           </div>
         </div>
-        <div class="cube-status" id="cubeStatus"></div>
-        <div class="cube-meta">
-          <span>Số bước đã xoay: <b id="moveCount">0</b></span>
-          <span id="cubeStateLabel">Khối đang nguyên</span>
-        </div>
+        <div class="cube-status" id="cubeStatus" aria-live="polite"></div>
       </div>
 
       <div class="lab-controls">
@@ -324,15 +456,32 @@
           <button class="btn primary" id="scrambleBtn" type="button">Xáo trộn</button>
           <button class="btn" id="resetBtn" type="button">Về nguyên</button>
           <button class="btn" id="undoBtn" type="button">Hoàn tác</button>
+          <button class="btn" id="solveBtn" type="button">Thử giải</button>
+          <button class="btn" id="padToggleBtn" type="button" aria-expanded="false">Nút xoay</button>
           <button class="btn" id="stopBtn" type="button" hidden>Dừng xem thử</button>
         </div>
         <div class="scramble-text" id="scrambleText"></div>
+        <div class="solution-box" id="solutionBox" hidden>
+          <div class="solution-head">
+            <b id="solutionTitle">Cách giải</b>
+            <button class="solution-close" id="solutionCloseBtn" type="button" aria-label="Đóng cách giải">✕</button>
+          </div>
+          <div class="solution-chips" id="solutionChips"></div>
+          <p class="solution-explain" id="solutionExplain" aria-live="polite"></p>
+          <p class="solution-progress" id="solutionProgress"></p>
+          <div class="btn-row solution-actions">
+            <button class="btn primary" id="solutionNextBtn" type="button">Bước tiếp ▸</button>
+            <button class="btn" id="solutionAutoBtn" type="button">Chạy hết</button>
+          </div>
+        </div>
         <div class="move-pad" id="movePad"></div>
-        <p class="muted" style="margin:0;font-size:15px">Mỗi hàng là một mặt: nút chữ cái xoay theo chiều kim đồng hồ, dấu <span class="mono">'</span> xoay ngược lại, số <span class="mono">2</span> xoay nửa vòng (180°). Trên máy tính có thể bấm phím <kbd>R</kbd> <kbd>U</kbd> <kbd>F</kbd>… giữ <kbd>Shift</kbd> để xoay ngược.</p>
+        <p class="lab-hint">Chữ cái xoay theo chiều kim đồng hồ, dấu <span class="mono">'</span> xoay ngược lại, số <span class="mono">2</span> xoay 180°. Trên máy tính bấm phím <kbd>R</kbd> <kbd>U</kbd> <kbd>F</kbd>… giữ <kbd>Shift</kbd> để xoay ngược.</p>
       </div>
     </div>
-  </section>
+    </div>
+  </aside>
 
+  <div class="learn-main">
   <!-- ================= LÀM QUEN ================= -->
   <section id="lam-quen">
     <h2>Làm quen trước khi giải</h2>
@@ -444,6 +593,8 @@
   </section>
 
   <footer>Chúc bé sớm tự giải được khối Rubik đầu tiên của mình.</footer>
+  </div>
+  </div>
 </div>
 
 <script>
@@ -482,11 +633,13 @@
     return s;
   }
   var state = solvedState();
+  var moveHistory = [];  // every move since the cube was last solved (for Thử giải)
   var history = [];      // inverse moves for undo
   var moveCount = 0;
   var playing = false, playTimer = null;
 
   function applyMove(m){
+    moveHistory.push(m);
     var f=FACES[m[0]];
     var times = m.indexOf("2")>=0 ? 2 : (m.indexOf("'")>=0 ? 3 : 1);
     for(var t=0;t<times;t++){
@@ -591,8 +744,6 @@
   sceneEl.addEventListener("dblclick",resetView);
 
   var statusEl=document.getElementById("cubeStatus");
-  var countEl=document.getElementById("moveCount");
-  var stateLabelEl=document.getElementById("cubeStateLabel");
   function render(){
     stickerEls.forEach(function(se){
       var found=null;
@@ -603,14 +754,12 @@
       }
       if(found) se.el.style.background=COLOR_HEX[found.c];
     });
-    countEl.textContent=moveCount;
     var solved=isSolved();
-    stateLabelEl.textContent=solved?"Khối đang nguyên":"Khối đang xáo trộn";
     if(solved&&moveCount>0){
       statusEl.textContent="Khối đã về nguyên. Giỏi lắm!";
       statusEl.className="cube-status win";
     }else{
-      statusEl.textContent="";
+      statusEl.textContent="Đã xoay "+moveCount+" bước · "+(solved?"khối đang nguyên":"khối đang xáo trộn");
       statusEl.className="cube-status";
     }
   }
@@ -621,7 +770,8 @@
   }
   function resetCube(){
     stopPlayback();
-    state=solvedState(); history=[]; moveCount=0;
+    hideSolution();
+    state=solvedState(); history=[]; moveCount=0; moveHistory=[];
     document.getElementById("scrambleText").className="scramble-text";
     render();
   }
@@ -653,7 +803,7 @@
       var b=document.createElement("button");
       b.type="button"; b.textContent=m;
       b.setAttribute("aria-label","Xoay "+m+" mặt "+FACE_VI[f].toLowerCase());
-      b.addEventListener("click",function(){ if(!playing) doMove(m); });
+      b.addEventListener("click",function(){ if(!playing){ hideSolution(); doMove(m); } });
       btns.appendChild(b);
     });
     g.appendChild(btns);
@@ -673,6 +823,7 @@
   document.getElementById("resetBtn").addEventListener("click",resetCube);
   document.getElementById("undoBtn").addEventListener("click",function(){
     if(playing||!history.length) return;
+    hideSolution();
     applyMove(history.pop());
     if(moveCount>0) moveCount--;
     render();
@@ -680,7 +831,7 @@
   document.addEventListener("keydown",function(e){
     if(e.metaKey||e.ctrlKey||e.altKey||playing) return;
     var k=e.key.toUpperCase();
-    if(FACES[k]){ doMove(e.shiftKey?k+"'":k); }
+    if(FACES[k]){ hideSolution(); doMove(e.shiftKey?k+"'":k); }
   });
 
   /* ================= Algorithm playback ================= */
@@ -689,11 +840,13 @@
   function stopPlayback(){
     if(playTimer) clearTimeout(playTimer);
     playTimer=null; playing=false; stopBtn.hidden=true;
+    stopSolutionAuto();
   }
   stopBtn.addEventListener("click",stopPlayback);
   function playAlg(alg,label){
     stopPlayback();
-    state=solvedState(); history=[]; moveCount=0;
+    hideSolution();
+    state=solvedState(); history=[]; moveCount=0; moveHistory=[];
     document.getElementById("scrambleText").className="scramble-text";
     render();
     var moves=alg.trim().split(/\s+/);
@@ -706,7 +859,11 @@
       s.className="np-chip"; s.textContent=m;
       npEl.appendChild(s); return s;
     });
-    document.getElementById("khoi-ao").scrollIntoView({behavior:"smooth",block:"start"});
+    npEl.classList.add("show");
+    expandPractice();
+    var practiceEl=document.getElementById("khoi-ao");
+    practiceEl.classList.add("flash");
+    setTimeout(function(){ practiceEl.classList.remove("flash"); },900);
     playing=true; stopBtn.hidden=false;
     var i=0;
     function step(){
@@ -722,6 +879,166 @@
   }
   document.querySelectorAll(".play-alg").forEach(function(b){
     b.addEventListener("click",function(){ playAlg(b.dataset.alg,b.dataset.label); });
+  });
+
+  /* ================= Thử giải =================
+     Every move since the cube was solved is tracked, so the solution is
+     the tracked sequence simplified (same-face turns merged, opposite
+     faces commuted past each other to cancel) and then inverted. It
+     therefore always solves exactly the state on screen. */
+  var OPPOSITE={R:"L",L:"R",U:"D",D:"U",F:"B",B:"F"};
+  function moveTurns(m){ return m.indexOf("2")>=0?2:(m.indexOf("'")>=0?3:1); }
+  function turnsMove(face,turns){ return face+(turns===2?"2":(turns===3?"'":"")); }
+  function simplifyMoves(moves){
+    var stack=[]; // {face,turns}
+    moves.forEach(function(m){
+      var face=m[0],turns=moveTurns(m),i=stack.length-1;
+      while(i>=0&&OPPOSITE[stack[i].face]===face) i--;
+      if(i>=0&&stack[i].face===face){
+        var merged=(stack[i].turns+turns)%4;
+        if(merged===0) stack.splice(i,1); else stack[i].turns=merged;
+      }else{
+        stack.push({face:face,turns:turns});
+      }
+    });
+    return stack.map(function(x){ return turnsMove(x.face,x.turns); });
+  }
+  function computeSolution(){
+    if(isSolved()) return [];
+    var simplified=simplifyMoves(moveHistory);
+    var solution=simplified.reverse().map(inverse);
+    return simplifyMoves(solution);
+  }
+
+  var solutionBox=document.getElementById("solutionBox");
+  var solutionTitle=document.getElementById("solutionTitle");
+  var solutionChipsEl=document.getElementById("solutionChips");
+  var solutionExplain=document.getElementById("solutionExplain");
+  var solutionProgress=document.getElementById("solutionProgress");
+  var solutionNextBtn=document.getElementById("solutionNextBtn");
+  var solutionAutoBtn=document.getElementById("solutionAutoBtn");
+  var solutionMoves=[],solutionIndex=0,solutionChipEls=[],solutionTimer=null;
+
+  function hideSolution(){
+    if(solutionBox) solutionBox.hidden=true;
+    solutionMoves=[];solutionIndex=0;solutionChipEls=[];
+  }
+  function stopSolutionAuto(){
+    if(solutionTimer) clearTimeout(solutionTimer);
+    solutionTimer=null;
+    if(solutionAutoBtn) solutionAutoBtn.textContent="Chạy hết";
+  }
+  function describeMove(m){
+    var face=FACE_VI[m[0]].toLowerCase();
+    if(m.indexOf("2")>=0) return "xoay mặt "+face+" 180° (nửa vòng, chiều nào cũng được)";
+    var dir=m.indexOf("'")>=0?"ngược chiều kim đồng hồ":"theo chiều kim đồng hồ";
+    return "xoay mặt "+face+" "+dir;
+  }
+  function directionNote(moves){
+    return moves.some(function(m){ return m.indexOf("2")<0; })
+      ? " Chiều quay tính khi nhìn thẳng vào mặt đó." : "";
+  }
+  function moveTag(m){ return '<span class="mono">'+m+"</span>"; }
+  function updateSolutionUI(){
+    solutionChipEls.forEach(function(chip,i){
+      chip.className=i<solutionIndex?"done":(i===solutionIndex?"on":"");
+    });
+    var total=solutionMoves.length;
+    solutionExplain.hidden=total===0;
+    if(total===0){
+      solutionProgress.textContent="Khối đã nguyên rồi, không cần giải.";
+    }else if(solutionIndex===0){
+      solutionExplain.innerHTML="Nước đầu tiên: "+moveTag(solutionMoves[0])+" — "+
+        describeMove(solutionMoves[0])+"."+directionNote([solutionMoves[0]])+
+        " Bấm “Bước tiếp” để xoay nước này.";
+      solutionProgress.textContent="Đã chạy 0/"+total+" bước.";
+    }else if(solutionIndex>=total){
+      solutionExplain.innerHTML="Nước cuối: "+moveTag(solutionMoves[total-1])+" — "+
+        describeMove(solutionMoves[total-1])+"."+directionNote([solutionMoves[total-1]])+
+        " Khối đã về nguyên.";
+      solutionProgress.textContent="Xong "+total+"/"+total+" bước — khối đã về nguyên. Giỏi lắm!";
+    }else{
+      solutionExplain.innerHTML="Vừa xoay: "+moveTag(solutionMoves[solutionIndex-1])+" — "+
+        describeMove(solutionMoves[solutionIndex-1])+".<br>Nước tiếp theo: "+
+        moveTag(solutionMoves[solutionIndex])+" — "+describeMove(solutionMoves[solutionIndex])+"."+
+        directionNote([solutionMoves[solutionIndex-1],solutionMoves[solutionIndex]]);
+      solutionProgress.textContent="Đã chạy "+solutionIndex+"/"+total+" bước.";
+    }
+    solutionNextBtn.disabled=solutionIndex>=total;
+    solutionAutoBtn.disabled=solutionIndex>=total;
+  }
+  function solutionStep(){
+    if(solutionIndex>=solutionMoves.length) return;
+    applyMove(solutionMoves[solutionIndex]);
+    solutionIndex++;
+    moveCount++;
+    render();
+    updateSolutionUI();
+  }
+  document.getElementById("solveBtn").addEventListener("click",function(){
+    if(playing) return;
+    stopSolutionAuto();
+    solutionMoves=computeSolution();
+    solutionIndex=0;
+    solutionTitle.textContent=solutionMoves.length===0
+      ? "Cách giải: 0 bước"
+      : "Cách giải: "+solutionMoves.length+" bước";
+    solutionChipsEl.innerHTML="";
+    solutionChipEls=solutionMoves.map(function(m){
+      var chip=document.createElement("span");
+      chip.textContent=m;
+      solutionChipsEl.appendChild(chip);
+      return chip;
+    });
+    solutionBox.hidden=false;
+    updateSolutionUI();
+    if(window.matchMedia("(min-width:1024px)").matches){
+      solutionBox.scrollIntoView({behavior:"smooth",block:"nearest"});
+    }
+  });
+  solutionNextBtn.addEventListener("click",function(){
+    if(!playing) solutionStep();
+  });
+  solutionAutoBtn.addEventListener("click",function(){
+    if(solutionTimer){ stopSolutionAuto(); playing=false; return; }
+    if(solutionIndex>=solutionMoves.length) return;
+    playing=true;
+    solutionAutoBtn.textContent="Dừng chạy";
+    (function run(){
+      if(!solutionTimer&&!playing) return;
+      solutionStep();
+      if(solutionIndex>=solutionMoves.length){
+        stopSolutionAuto(); playing=false; return;
+      }
+      solutionTimer=setTimeout(run,620);
+    })();
+  });
+  document.getElementById("solutionCloseBtn").addEventListener("click",function(){
+    stopSolutionAuto();
+    playing=false;
+    hideSolution();
+  });
+
+  /* ================= Pinned practice toggles ================= */
+  var collapseBtn=document.getElementById("collapseBtn");
+  function expandPractice(){
+    var practiceEl=document.getElementById("khoi-ao");
+    if(practiceEl.classList.contains("collapsed")){
+      practiceEl.classList.remove("collapsed");
+      collapseBtn.textContent="Thu gọn";
+      collapseBtn.setAttribute("aria-expanded","true");
+    }
+  }
+  collapseBtn.addEventListener("click",function(){
+    var practiceEl=document.getElementById("khoi-ao");
+    var collapsed=practiceEl.classList.toggle("collapsed");
+    collapseBtn.textContent=collapsed?"Hiện khối":"Thu gọn";
+    collapseBtn.setAttribute("aria-expanded",String(!collapsed));
+  });
+  var padToggleBtn=document.getElementById("padToggleBtn");
+  padToggleBtn.addEventListener("click",function(){
+    var open=document.getElementById("movePad").classList.toggle("open");
+    padToggleBtn.setAttribute("aria-expanded",String(open));
   });
 
   /* ================= Notation cards ================= */
