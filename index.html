@@ -85,7 +85,7 @@
 
   /* ---------- Cube lab ---------- */
   .lab{display:grid;grid-template-columns:1fr;gap:18px;margin-top:16px}
-  @media(min-width:880px){ .lab{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start} }
+  @media(min-width:880px){ .lab{grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr);align-items:start} }
   .cube-stage{background:var(--navy);border-radius:20px;padding:18px 14px 14px;color:#eef3ff}
   .now-playing{min-height:40px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin-bottom:10px}
   .now-playing .np-label{font-size:14px;color:#a9b8d6;font-weight:600;margin-right:2px}
@@ -95,9 +95,40 @@
   }
   .np-chip.on{background:var(--yellow);color:#16233f;transform:scale(1.18)}
   .np-chip.done{opacity:.45}
+  .cube-views{display:flex;gap:18px;align-items:center;justify-content:center}
+  @media(max-width:639px){ .cube-views{flex-direction:column;gap:14px} }
+  .view-col{display:flex;flex-direction:column;align-items:center;gap:9px;min-width:0}
+  .view-label{font-size:13.5px;font-weight:700;color:#a9b8d6}
+  .net-col{flex:1 1 auto;width:100%;max-width:420px}
+  .scene{width:212px;height:212px;perspective:920px;cursor:grab;touch-action:none;flex:0 0 auto}
+  .scene:active{cursor:grabbing}
+  @media(max-width:380px){ .scene{width:192px;height:192px} }
+  .cube3d{
+    --half:84px;position:relative;width:168px;height:168px;margin:22px auto;
+    transform-style:preserve-3d;
+  }
+  @media(max-width:380px){ .cube3d{--half:76px;width:152px;height:152px;margin:20px auto} }
+  .cube3d.smooth{transition:transform .35s ease}
+  .face3d{
+    position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;
+    padding:7px;background:#101a30;border:2px solid rgba(255,255,255,.16);
+    border-radius:16px;backface-visibility:hidden;
+  }
+  .face3d .sticker{border-radius:18%;border:2px solid rgba(10,16,32,.55);transition:background .18s}
+  .f3-F{transform:translateZ(var(--half))}
+  .f3-B{transform:rotateY(180deg) translateZ(var(--half))}
+  .f3-R{transform:rotateY(90deg) translateZ(var(--half))}
+  .f3-L{transform:rotateY(-90deg) translateZ(var(--half))}
+  .f3-U{transform:rotateX(90deg) translateZ(var(--half))}
+  .f3-D{transform:rotateX(-90deg) translateZ(var(--half))}
+  .reset-view{
+    min-height:40px;background:transparent;border:1.5px solid #3a4a73;color:#cfe0ff;
+    border-radius:999px;padding:6px 16px;font-size:14px;font-weight:700;
+  }
+  .reset-view:active{background:#22335a}
   .net{
     display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
-    width:min(100%,460px);margin:0 auto;
+    width:min(100%,420px);margin:0 auto;
   }
   .face{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;position:relative}
   .face .sticker{aspect-ratio:1;border-radius:22%;border:2px solid rgba(10,16,32,.55);transition:background .18s}
@@ -111,7 +142,7 @@
   .cube-meta{display:flex;justify-content:center;gap:18px;color:#a9b8d6;font-size:14.5px;font-weight:600}
   .cube-meta b{color:#fff;font-family:"JetBrains Mono",monospace}
 
-  .lab-controls{display:flex;flex-direction:column;gap:14px}
+  .lab-controls{display:flex;flex-direction:column;gap:14px;container-type:inline-size}
   .btn-row{display:flex;flex-wrap:wrap;gap:9px}
   .btn{
     border:1.5px solid var(--line);background:var(--card);color:var(--ink);
@@ -128,7 +159,7 @@
   .scramble-text b{font-family:"Be Vietnam Pro",sans-serif}
 
   .move-pad{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-  @media(min-width:560px){ .move-pad{grid-template-columns:repeat(3,1fr)} }
+  @container (min-width:500px){ .move-pad{grid-template-columns:repeat(3,1fr)} }
   .move-group{background:var(--card2);border:1.5px solid var(--line);border-radius:16px;padding:10px}
   .move-group .mg-head{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;margin-bottom:8px}
   .dot{width:16px;height:16px;border-radius:5px;border:1.5px solid rgba(10,16,32,.4);flex:0 0 auto}
@@ -261,14 +292,26 @@
   <!-- ================= KHỐI ẢO ================= -->
   <section id="khoi-ao">
     <h2>Khối ảo để tập xoay</h2>
-    <p class="muted" style="max-width:64ch">Đây là khối Rubik trải phẳng: mặt <b>Trước</b> ở giữa, mặt <b>Trên</b> ở trên, mặt <b>Dưới</b> ở dưới. Bấm các nút xoay bên dưới để xem khối thay đổi, hoặc bấm <b>Xáo trộn</b> rồi tự giải thử ngay trên màn hình.</p>
+    <p class="muted" style="max-width:64ch">Bên trái là <b>khối 3D</b> — kéo bằng chuột hoặc ngón tay để xoay xem mọi phía. Bên cạnh là <b>6 mặt trải phẳng</b>: mặt <b>Trước</b> ở giữa, mặt <b>Trên</b> ở trên, mặt <b>Dưới</b> ở dưới, để nhìn thấy cả những mặt đang khuất. Hai hình luôn khớp nhau: bấm các nút xoay là cả hai cùng thay đổi, hoặc bấm <b>Xáo trộn</b> rồi tự giải thử ngay trên màn hình.</p>
 
     <div class="lab">
       <div class="cube-stage">
         <div class="now-playing" id="nowPlaying" aria-live="polite">
           <span class="np-label">Bấm một công thức ở các bước bên dưới để xem xoay chậm tại đây.</span>
         </div>
-        <div class="net" id="net" role="img" aria-label="Khối Rubik ảo trải phẳng gồm 6 mặt: Trên, Trái, Trước, Phải, Sau, Dưới"></div>
+        <div class="cube-views">
+          <div class="view-col">
+            <div class="view-label">Khối 3D · kéo để xoay</div>
+            <div class="scene" id="scene" role="img" aria-label="Khối Rubik 3D, kéo để xoay xem các mặt">
+              <div class="cube3d" id="cube3d"></div>
+            </div>
+            <button class="reset-view" id="resetViewBtn" type="button">Góc nhìn mặc định</button>
+          </div>
+          <div class="view-col net-col">
+            <div class="view-label">6 mặt trải phẳng</div>
+            <div class="net" id="net" role="img" aria-label="Khối Rubik ảo trải phẳng gồm 6 mặt: Trên, Trái, Trước, Phải, Sau, Dưới"></div>
+          </div>
+        </div>
         <div class="cube-status" id="cubeStatus"></div>
         <div class="cube-meta">
           <span>Số bước đã xoay: <b id="moveCount">0</b></span>
@@ -500,6 +543,53 @@
     }
     netEl.appendChild(face);
   });
+
+  /* 3D cube: same sticker mapping as the net, so both views always agree */
+  var cube3dEl=document.getElementById("cube3d");
+  FACE_DEFS.forEach(function(fd){
+    if(fd.key==="blank") return;
+    var face=document.createElement("div");
+    face.className="face3d f3-"+fd.key;
+    for(var r=0;r<3;r++)for(var c=0;c<3;c++){
+      var s=document.createElement("div");
+      s.className="sticker";
+      face.appendChild(s);
+      stickerEls.push({el:s,normal:fd.normal,pos:fd.cell(r,c)});
+    }
+    cube3dEl.appendChild(face);
+  });
+  var VIEW_X=-24, VIEW_Y=-34, viewX=VIEW_X, viewY=VIEW_Y;
+  function applyView(){
+    cube3dEl.style.transform="rotateX("+viewX+"deg) rotateY("+viewY+"deg)";
+  }
+  applyView();
+  var sceneEl=document.getElementById("scene");
+  var drag=null;
+  sceneEl.addEventListener("pointerdown",function(e){
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY};
+    cube3dEl.classList.remove("smooth");
+    sceneEl.setPointerCapture(e.pointerId);
+  });
+  sceneEl.addEventListener("pointermove",function(e){
+    if(!drag||e.pointerId!==drag.id) return;
+    viewY+=(e.clientX-drag.x)*0.5;
+    viewX-=(e.clientY-drag.y)*0.5;
+    if(viewX>85) viewX=85;
+    if(viewX<-85) viewX=-85;
+    drag.x=e.clientX; drag.y=e.clientY;
+    applyView();
+  });
+  function endDrag(e){ if(drag&&e.pointerId===drag.id) drag=null; }
+  sceneEl.addEventListener("pointerup",endDrag);
+  sceneEl.addEventListener("pointercancel",endDrag);
+  function resetView(){
+    viewX=VIEW_X; viewY=VIEW_Y;
+    cube3dEl.classList.add("smooth");
+    applyView();
+  }
+  document.getElementById("resetViewBtn").addEventListener("click",resetView);
+  sceneEl.addEventListener("dblclick",resetView);
+
   var statusEl=document.getElementById("cubeStatus");
   var countEl=document.getElementById("moveCount");
   var stateLabelEl=document.getElementById("cubeStateLabel");
